@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Quicksand',sans-serif;
+  background:linear-gradient(135deg,#ffe6f2,#ffd6ec,#fff8fc);
+}
+
+/* music button */
+.music-btn{
+  position:fixed;
+  top:20px;
+  left:20px;
+  background:white;
+  border:none;
+  border-radius:50%;
+  width:45px;
+  height:45px;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.music-btn:hover{
+  transform:scale(1.1);
+}
+
+/* envelope */
+.envelope{
+  width:380px;
+  height:250px;
+  background:#ffb6d9;
+  border-radius:30px;
+  position:relative;
+  box-shadow:0 25px 70px rgba(255,105,180,0.25);
+  cursor:pointer;
+  transition:0.6s ease;
+}
+
+.flap{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ff8fcf;
+  clip-path:polygon(0 0,50% 65%,100% 0);
+  transform-origin:top;
+  transition:1s ease;
+  border-top-left-radius:30px;
+  border-top-right-radius:30px;
+}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+
+.seal{
+  position:absolute;
+  top:95px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:30px;
+}
+
+/* letter */
+.letter{
+  position:absolute;
+  width:92%;
+  min-height:300px;
+  background:white;
+  top:20px;
+  left:4%;
+  border-radius:25px;
+  padding:35px 25px 25px 25px;
+  text-align:center;
+  transform:translateY(40px);
+  opacity:0;
+  transition:all 1s ease;
+  box-shadow:0 20px 50px rgba(0,0,0,0.08);
+}
+
+.envelope.open .letter{
+  transform:translateY(-130px);
+  opacity:1;
+}
+
+h1{
+  font-family:'Pacifico',cursive;
+  color:#ff4da6;
+  font-size:24px;
+  margin-bottom:15px;
+}
+
+/* buttons */
+.buttons{
+  margin-bottom:18px;
+}
+
+button{
+  padding:9px 20px;
+  border-radius:25px;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+  margin:5px;
+  transition:0.3s ease;
+}
+
+#yes{
+  background:linear-gradient(45deg,#ff80bf,#ff66a3);
+  color:white;
+}
+
+#yes:hover{
+  transform:scale(1.1);
+}
+
+#no{
+  background:#f2f2f2;
+}
+
+/* message */
+.message{
+  margin-top:10px;
+  font-size:14px;
+  text-align:left;
+  line-height:1.7;
+  color:#444;
+  white-space:pre-line;
+  min-height:160px;
+  position:relative;
+  padding-top:50px;
+}
+
+/* bunny */
+.bunny{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:42px;
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+
+/* blinking cursor */
+.cursor{
+  display:inline-block;
+  width:2px;
+  background:#ff66a3;
+  margin-left:3px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%,50%,100%{opacity:1;}
+  25%,75%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="Ed Sheeran - Perfect (Official Music Video).mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<div class="envelope" id="envelope" onclick="openEnvelope()">
+  <div class="flap"></div>
+  <div class="seal">💖</div>
+
+  <div class="letter">
+    <h1>Will you be my Valentine? 🌸</h1>
+
+    <div class="buttons">
+      <button id="yes" onclick="showText(event)">Yes 🥺💗</button>
+      <button id="no" onclick="softNo(event)">No 😔</button>
+    </div>
+
+    <div class="message">
+      <div class="bunny">🐰</div>
+      <span id="typedMessage"></span><span class="cursor"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const text = `From the moment you walked into my life, something changed in the softest way.
+You became my comfort, my favorite thought, and the safest place my heart has ever known.
+
+Loving you feels warm, steady, and real.
+Not just butterflies — but peace.
+Not just excitement — but home.
+
+If you let me, I promise to choose you every single day.
+To protect your heart, to hold you close, and to love you in a way that feels gentle and forever.
+
+So… will you be mine? 💞`;
+
+const music = document.getElementById("bgMusic");
+let isPlaying = false;
+
+function openEnvelope(){
+  document.getElementById("envelope").classList.add("open");
+  if(!isPlaying){
+    music.play().catch(()=>{});
+    isPlaying = true;
+  }
+}
+
+function toggleMusic(){
+  if(isPlaying){
+    music.pause();
+    isPlaying = false;
+  }else{
+    music.play();
+    isPlaying = true;
+  }
+}
+
+function showText(e){
+  e.stopPropagation();
+  typeWriter(text, document.getElementById("typedMessage"), 25);
+}
+
+function softNo(e){
+  e.stopPropagation();
+  document.getElementById("no").innerText="Are you sure? 🥺";
+}
+
+function typeWriter(text, element, speed){
+  element.textContent = "";
+  let i = 0;
+
+  function typing(){
+    if(i < text.length){
+      element.textContent += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+
+  typing();
+}
+</script>
+
+</body>
+</html>
